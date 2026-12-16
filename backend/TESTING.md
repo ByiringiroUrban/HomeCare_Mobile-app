@@ -4,6 +4,27 @@ The suite replaces the old empty `tests/test_auth.py`. Every test name contains
 the case ID from the Software Testing Plan, so you can copy a result straight
 into your report.
 
+## Test files by test type
+
+| Test type | File | Cases |
+| --- | --- | --- |
+| Unit testing (white box) | `tests/test_unit.py` | UT-05, UT-06, UT-07, UT-08, UT-17 |
+| White box, branch tests | `tests/test_whitebox.py` | WB-01 to WB-08 (no server needed) |
+| Functional testing (black box) | `tests/test_api_functional.py` | FT-xx |
+| Integration testing | `tests/test_integration.py` | IT-02, IT-03, IT-05, IT-07, IT-08, IT-09, IT-11 |
+| Overall system testing | `tests/e2e_flow.py` (standalone script) | ST-01 full journey from doctor signup to published record |
+| Regression testing | `tests/test_regression.py` | RG-01 to RG-05 |
+| Retesting open defects | `tests/test_retest.py` | DEF-01, DEF-02 (marked xfail while the defects stay open) |
+
+### Run one test type at a time (helper scripts)
+
+From the `backend` folder, Git Bash: `./run_tests.sh <type>`
+
+PowerShell: `.\run_tests.ps1 <type>`
+
+Types: `unit`, `whitebox`, `functional`, `integration`, `system`, `regression`, `retest`, `all`.
+The log of each run is saved in `backend/test-logs/<type>.txt`.
+
 ## 1. Before you run
 
 1. Start the API in one VS Code terminal:
@@ -135,3 +156,15 @@ Do not claim these as automated.
 - `admin login failed` / `patient login failed` with HTTP 401 -> the seed accounts changed.
   Run `./venv/Scripts/python.exe seed_db.py` in `backend`, then run again.
 - A very slow run is the Neon database waking up; wait for it to finish.
+
+
+
+
+.\run_tests.ps1 unit        # unit testing
+.\run_tests.ps1 whitebox    # white box testing (no server needed)
+.\run_tests.ps1 functional  # functional / black box testing
+.\run_tests.ps1 integration # integration testing
+.\run_tests.ps1 system      # overall system testing (end-to-end journey)
+.\run_tests.ps1 regression  # regression testing
+.\run_tests.ps1 retest      # retesting the two open defects
+.\run_tests.ps1 all         # every type, one after the other

@@ -73,6 +73,7 @@ export default function RegisterPatientScreen() {
           userId: challenge.userId,
           destination: challenge.destination || email.trim(),
           role: 'patient',
+          emailSent: challenge.emailSent ? '1' : '0',
         },
       });
     } catch (err: any) {

@@ -128,6 +128,10 @@ Do not claim these as automated.
 
 - `BLOCKED: API not reachable ...` -> the uvicorn terminal is not running, or
   it is on another port. Start it, then run again.
-- `admin login failed` / `patient login failed` -> the seed accounts changed.
+- `admin login failed: 404` / `patient login failed: 404` -> an old server is
+  still on port 8000. Stop it (Ctrl+C in its terminal, or `netstat -ano | findstr :8000`
+  to get the PID, then `taskkill /PID <pid> /F`), start uvicorn again with the
+  command in section 1, and wait for `Application startup complete`.
+- `admin login failed` / `patient login failed` with HTTP 401 -> the seed accounts changed.
   Run `./venv/Scripts/python.exe seed_db.py` in `backend`, then run again.
 - A very slow run is the Neon database waking up; wait for it to finish.

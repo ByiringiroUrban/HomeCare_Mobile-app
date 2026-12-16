@@ -140,7 +140,7 @@ export default function DoctorDetailScreen() {
                   <Text style={styles.reviewStars}>{rev.rating}/5</Text>
                 </View>
               </View>
-              <Text style={styles.reviewComment}>"{rev.comment}"</Text>
+              <Text style={styles.reviewComment}>{`"${rev.comment}"`}</Text>
               <Text style={styles.reviewDate}>{rev.createdAt.split('T')[0]}</Text>
             </Card>
           ))

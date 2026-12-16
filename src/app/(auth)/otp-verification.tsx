@@ -8,14 +8,19 @@ import { useAuthStore } from '../../stores/authStore';
 import { Button } from '../../components/ui/Button';
 
 export default function OtpVerificationScreen() {
-  const { userId, destination } = useLocalSearchParams<{
+  const { userId, destination, emailSent } = useLocalSearchParams<{
     userId: string;
     destination: string;
     role: string;
+    emailSent?: string;
   }>();
 
   const [otpCode, setOtpCode] = useState('');
-  const [errorMsg, setErrorMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState(
+    emailSent === '0'
+      ? 'Your account was created, but we could not send the verification email. Check the email settings on the server, then tap Resend Code.'
+      : ''
+  );
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
@@ -59,6 +64,12 @@ export default function OtpVerificationScreen() {
     setNotice('');
     try {
       const result = await authService.resendOtp(userId);
+      if (!result.emailSent) {
+        setErrorMsg(
+          'We could not send the verification email. Check the email settings on the server, then try again.'
+        );
+        return;
+      }
       setNotice(
         result.destination
           ? `A new code was sent to ${result.destination}.`

@@ -79,6 +79,7 @@ export default function RegisterDoctorScreen() {
           userId: challenge.userId,
           destination: challenge.destination || email.trim(),
           role: 'doctor',
+          emailSent: challenge.emailSent ? '1' : '0',
         },
       });
     } catch (err: any) {

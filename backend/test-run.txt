@@ -1,0 +1,78 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.2, pytest-9.1.1, pluggy-1.7.0 -- D:\New Downloads\Mobile-APP\backend\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\New Downloads\Mobile-APP\backend
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 47 items
+
+tests/test_api_functional.py::test_FT_06_login_works_for_each_role PASSED [  2%]
+tests/test_api_functional.py::test_FT_07_wrong_password_is_refused PASSED [  4%]
+tests/test_api_functional.py::test_FT_04_unverified_doctor_login_is_refused PASSED [  6%]
+tests/test_api_functional.py::test_FT_52_missing_token_is_refused PASSED [  8%]
+tests/test_api_functional.py::test_FT_53_expired_token_is_refused PASSED [ 10%]
+tests/test_api_functional.py::test_FT_11_doctor_registration_stores_credentials PASSED [ 12%]
+tests/test_api_functional.py::test_FT_14_new_doctor_appears_in_admin_queue PASSED [ 14%]
+tests/test_api_functional.py::test_FT_13_pending_doctor_is_hidden_from_patients PASSED [ 17%]
+tests/test_api_functional.py::test_FT_15_admin_approves_doctor PASSED    [ 19%]
+tests/test_api_functional.py::test_FT_16_approved_doctor_appears_in_directory PASSED [ 21%]
+tests/test_api_functional.py::test_FT_18_specialty_filter_returns_only_that_specialty PASSED [ 23%]
+tests/test_api_functional.py::test_FT_19_filter_with_no_matches_returns_empty_list PASSED [ 25%]
+tests/test_api_functional.py::test_FT_20_partial_name_search_is_case_insensitive PASSED [ 27%]
+tests/test_api_functional.py::test_FT_21_doctor_detail_returns_bio_fees_and_slots PASSED [ 29%]
+tests/test_api_functional.py::test_FT_22_created_slot_is_listed_for_doctor_and_patient PASSED [ 31%]
+tests/test_api_functional.py::test_FT_23_slot_in_the_past_is_refused PASSED [ 34%]
+tests/test_api_functional.py::test_FT_24_overlapping_slot_is_refused PASSED [ 36%]
+tests/test_api_functional.py::test_FT_25_unbooked_slot_can_be_deleted PASSED [ 38%]
+tests/test_api_functional.py::test_FT_26_online_toggle_is_saved PASSED   [ 40%]
+tests/test_api_functional.py::test_FT_27_booked_slot_cannot_be_deleted PASSED [ 42%]
+tests/test_api_functional.py::test_FT_28_booking_uses_the_doctor_profile_fee PASSED [ 44%]
+tests/test_api_functional.py::test_FT_29_client_supplied_fee_is_ignored PASSED [ 46%]
+tests/test_api_functional.py::test_FT_30_double_booking_of_one_slot_is_refused PASSED [ 48%]
+tests/test_api_functional.py::test_FT_31_doctor_receives_the_request PASSED [ 51%]
+tests/test_api_functional.py::test_FT_32_doctor_acceptance_confirms_and_notifies PASSED [ 53%]
+tests/test_api_functional.py::test_FT_36_visit_follows_the_execution_chain PASSED [ 55%]
+tests/test_api_functional.py::test_FT_37_backward_transition_is_refused PASSED [ 57%]
+tests/test_api_functional.py::test_FT_38_skipping_states_is_refused FAILED [ 59%]
+tests/test_api_functional.py::test_FT_39_consultation_is_published_with_prescriptions PASSED [ 61%]
+tests/test_api_functional.py::test_FT_40_publishing_without_a_diagnosis_is_refused PASSED [ 63%]
+tests/test_api_functional.py::test_FT_42_patient_sees_own_published_record PASSED [ 65%]
+tests/test_api_functional.py::test_FT_44_visit_events_create_notifications PASSED [ 68%]
+tests/test_api_functional.py::test_FT_45_notifications_can_be_marked_read PASSED [ 70%]
+tests/test_api_functional.py::test_FT_50_admin_metrics_return_real_counts PASSED [ 72%]
+tests/test_api_functional.py::test_FT_51_metrics_are_forbidden_to_a_patient PASSED [ 74%]
+tests/test_api_functional.py::test_FT_48_unknown_payment_callback_is_ignored PASSED [ 76%]
+tests/test_api_functional.py::test_FT_46_payment_initiation_requires_pawapay PASSED [ 78%]
+tests/test_open_defects.py::test_FT_56_booking_a_time_already_passed_today_is_refused FAILED [ 80%]
+tests/test_unit.py::test_UT_05_valid_token_carries_the_user_id PASSED    [ 82%]
+tests/test_unit.py::test_UT_06_tampered_signature_is_rejected PASSED     [ 85%]
+tests/test_unit.py::test_UT_07_expired_token_is_rejected PASSED          [ 87%]
+tests/test_unit.py::test_UT_password_hash_round_trip PASSED              [ 89%]
+tests/test_unit.py::test_UT_08_serializer_keeps_camel_case_keys_and_nulls PASSED [ 91%]
+tests/test_unit.py::test_UT_08b_iso_treats_naive_timestamps_as_utc PASSED [ 93%]
+tests/test_unit.py::test_UT_08c_slot_serializer_uses_camel_case PASSED   [ 95%]
+tests/test_unit.py::test_UT_17_pawapay_deposit_payload_is_well_formed PASSED [ 97%]
+tests/test_unit.py::test_UT_17b_msisdn_and_amount_formatting PASSED      [100%]
+
+================================== FAILURES ===================================
+____________________ test_FT_38_skipping_states_is_refused ____________________
+tests\test_api_functional.py:271: in test_FT_38_skipping_states_is_refused
+    assert response.status_code == 400
+E   assert 200 == 400
+E    +  where 200 = <Response [200 OK]>.status_code
+__________ test_FT_56_booking_a_time_already_passed_today_is_refused __________
+tests\test_open_defects.py:51: in test_FT_56_booking_a_time_already_passed_today_is_refused
+    assert response.status_code == 400, (
+E   AssertionError: DEF-01: booking a time that already passed today (14:12 UTC) was accepted with HTTP 201
+E   assert 201 == 400
+E    +  where 201 = <Response [201 Created]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/test_api_functional.py::test_FT_38_skipping_states_is_refused - assert 200 == 400
+ +  where 200 = <Response [200 OK]>.status_code
+FAILED tests/test_open_defects.py::test_FT_56_booking_a_time_already_passed_today_is_refused - AssertionError: DEF-01: booking a time that already passed today (14:12 UTC) was accepted with HTTP 201
+assert 201 == 400
+ +  where 201 = <Response [201 Created]>.status_code
+================== 2 failed, 45 passed in 526.14s (0:08:46) ===================
+EXIT:1

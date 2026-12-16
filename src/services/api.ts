@@ -83,18 +83,19 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
   if (!res.ok) {
     const detail = body?.detail ?? body;
-    const message =
-      typeof detail === 'string'
-        ? detail
-        : detail?.message ||
-          (res.status === 401
-            ? 'Your session has expired. Please sign in again.'
-            : `Request failed (HTTP ${res.status}).`);
+    const detailText = typeof detail === 'string' ? detail.trim() : '';
+    const isTokenProblem =
+      res.status === 401 && /validate credentials|not authenticated|token|expired/i.test(detailText);
+    const message = isTokenProblem
+      ? 'Your session has expired. Please sign in again.'
+      : detailText ||
+        detail?.message ||
+        (res.status === 401
+          ? 'Your session has expired. Please sign in again.'
+          : `Request failed (HTTP ${res.status}).`);
 
     const error = new ApiError(
-      res.status === 401 && typeof detail !== 'object'
-        ? 'Your session has expired. Please sign in again.'
-        : message,
+      message,
       res.status,
       typeof detail === 'object' ? detail?.code : undefined
     );

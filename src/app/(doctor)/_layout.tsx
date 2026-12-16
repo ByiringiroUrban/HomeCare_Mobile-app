@@ -52,7 +52,7 @@ export default function DoctorTabsLayout() {
             <Ionicons
               name={focused ? 'grid' : 'grid-outline'}
               size={size || 22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -66,7 +66,7 @@ export default function DoctorTabsLayout() {
             <Ionicons
               name={focused ? 'mail-unread' : 'mail-outline'}
               size={size || 22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -80,7 +80,7 @@ export default function DoctorTabsLayout() {
             <Ionicons
               name={focused ? 'time' : 'time-outline'}
               size={size || 22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -94,7 +94,7 @@ export default function DoctorTabsLayout() {
             <Ionicons
               name={focused ? 'people' : 'people-outline'}
               size={size || 22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -108,7 +108,7 @@ export default function DoctorTabsLayout() {
             <Ionicons
               name={focused ? 'medkit' : 'medkit-outline'}
               size={size || 22}
-              color={color}
+              color={color as string}
             />
           ),
         }}

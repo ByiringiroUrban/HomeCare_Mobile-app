@@ -49,7 +49,7 @@ export default function PatientTabsLayout() {
           title: 'Home',
           headerShown: false,
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'home' : 'home-outline'} size={size || 22} color={color} />
+            <Ionicons name={focused ? 'home' : 'home-outline'} size={size || 22} color={color as string} />
           ),
         }}
       />
@@ -59,7 +59,7 @@ export default function PatientTabsLayout() {
           title: 'Find Doctor',
           headerTitle: 'Find Medical Specialists',
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'search' : 'search-outline'} size={size || 22} color={color} />
+            <Ionicons name={focused ? 'search' : 'search-outline'} size={size || 22} color={color as string} />
           ),
         }}
       />
@@ -69,7 +69,7 @@ export default function PatientTabsLayout() {
           title: 'Visits',
           headerTitle: 'My Consultations',
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'calendar' : 'calendar-outline'} size={size || 22} color={color} />
+            <Ionicons name={focused ? 'calendar' : 'calendar-outline'} size={size || 22} color={color as string} />
           ),
         }}
       />
@@ -82,7 +82,7 @@ export default function PatientTabsLayout() {
             <Ionicons
               name={focused ? 'document-text' : 'document-text-outline'}
               size={size || 22}
-              color={color}
+              color={color as string}
             />
           ),
         }}
@@ -93,7 +93,7 @@ export default function PatientTabsLayout() {
           title: 'Profile',
           headerTitle: 'Medical Profile & Settings',
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'person' : 'person-outline'} size={size || 22} color={color} />
+            <Ionicons name={focused ? 'person' : 'person-outline'} size={size || 22} color={color as string} />
           ),
         }}
       />
